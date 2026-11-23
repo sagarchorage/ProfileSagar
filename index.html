@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sagar Chorage | Technical Lead & Senior Android Architect</title>
+  <meta name="description" content="Official Portfolio of Sagar Chorage — Technical Lead & Senior Android Engineer with 10+ years experience building connected vehicle platforms, BLE telematics, and enterprise super apps.">
+  <meta name="keywords" content="Sagar Chorage, Android Technical Lead, Android Architect, Jetpack Compose, Kotlin, Connected Vehicles, BLE Telematics, TVS Connect, Pune">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230284c7'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='46' font-weight='900' fill='white' font-family='sans-serif'>SC</text></svg>">
+
+  <!-- Immediate Theme Initializer Script (Zero flash, defaults to dark, remembers user preference) -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono (Executive Standard) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome 6.5.1 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- ==================== BULLETPROOF CSS VARIABLE ARCHITECTURE ==================== -->
+  <style>
+    /* Light Theme (Day Mode) Variables */
+    :root {
+      --bg-canvas: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-elevated: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-card: rgba(255, 255, 255, 0.95);
+      --border-main: #e2e8f0;
+      --border-subtle: #cbd5e1;
+      --text-heading: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --nav-glass: rgba(255, 255, 255, 0.9);
+      --nav-border: rgba(226, 232, 240, 0.95);
+      --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.02);
+      --pill-bg: #f1f5f9;
+      --pill-text: #334155;
+      --pill-border: #e2e8f0;
+      --badge-accent-bg: #e0f2fe;
+      --badge-accent-text: #0284c7;
+      --badge-accent-border: #bae6fd;
+    }
+
+    /* Dark Theme (Night Mode) Variables */
+    html.dark {
+      --bg-canvas: #0b0f19;
+      --bg-surface: #111827;
+      --bg-surface-elevated: #161f30;
+      --bg-subtle: #1e293b;
+      --bg-card: rgba(17, 24, 39, 0.85);
+      --border-main: rgba(255, 255, 255, 0.09);
+      --border-subtle: rgba(255, 255, 255, 0.15);
+      --text-heading: #f8fafc;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --nav-glass: rgba(11, 15, 25, 0.88);
+      --nav-border: rgba(255, 255, 255, 0.08);
+      --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+      --pill-bg: rgba(255, 255, 255, 0.06);
+      --pill-text: #cbd5e1;
+      --pill-border: rgba(255, 255, 255, 0.08);
+      --badge-accent-bg: rgba(14, 165, 233, 0.12);
+      --badge-accent-text: #38bdf8;
+      --badge-accent-border: rgba(14, 165, 233, 0.25);
+    }
+
+    /* Body Global Rule */
+    body {
+      background-color: var(--bg-canvas) !important;
+      color: var(--text-body) !important;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Card Surfaces */
+    .executive-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-main);
+      box-shadow: var(--card-shadow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .executive-card:hover {
+      border-color: var(--border-subtle);
+      transform: translateY(-2px);
+    }
+
+    .sub-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-main);
+    }
+
+    .tech-chip {
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border: 1px solid var(--pill-border);
+    }
+
+    /* Text Helpers */
+    .text-title {
+      color: var(--text-heading) !important;
+    }
+    .text-desc {
+      color: var(--text-body) !important;
+    }
+    .text-sub {
+      color: var(--text-muted) !important;
+    }
+
+    /* Sticky Navbar */
+    .sticky-nav {
+      background: var(--nav-glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--nav-border);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-canvas); }
+    ::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #0284c7; }
+
+    /* Print Styles */
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      .no-print { display: none !important; }
+      .executive-card { border: 1px solid #ccc !important; box-shadow: none !important; background: #fff !important; }
+      a { text-decoration: none !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-500 selection:text-white">
+
+  <!-- ==================== STICKY EXECUTIVE HEADER ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 sticky-nav no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Name & Monogram Brand -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-700 via-brand-600 to-sky-400 flex items-center justify-center font-mono font-bold text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+            SC
+          </div>
+          <div>
+            <div class="font-bold text-base sm:text-lg tracking-tight text-title group-hover:text-brand-500 transition-colors">
+              Sagar Chorage
+            </div>
+            <div class="text-xs text-sub font-mono hidden sm:block">
+              Technical Lead & Android Architect
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-desc">
+          <a href="#about" class="px-3 py-2 rounded-lg hover:text-brand-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">About</a>
+          <a href="#highlights" class="px-3 py-2 rounded-lg hover:text-brand-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Architecture</a>
+          <a href="#experience" class="px-3 py-2 rounded-lg hover:text-brand-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Experience</a>
+          <a href="#projects" class="px-3 py-2 rounded-lg hover:text-brand-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Shipped Apps (20+)</a>
+          <a href="#skills" class="px-3 py-2 rounded-lg hover:text-brand-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Competencies</a>
+          <a href="#resume-section" class="px-3 py-2 rounded-lg hover:text-brand-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Resume</a>
+          <a href="#contact" class="px-3 py-2 rounded-lg hover:text-brand-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Contact</a>
+        </nav>
+
+        <!-- Right Action Controls -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Bulletproof Day / Night Theme Switcher -->
+          <button id="theme-btn" onclick="toggleTheme()" aria-label="Toggle Theme" class="w-10 h-10 rounded-xl sub-box flex items-center justify-center text-desc hover:text-brand-500 transition-all" title="Toggle Day / Night Mode">
+            <i id="sun-icon" class="fa-solid fa-sun text-amber-400 text-sm hidden"></i>
+            <i id="moon-icon" class="fa-solid fa-moon text-slate-700 text-sm hidden"></i>
+          </button>
+
+          <!-- Download Official Resume Button -->
+          <a href="./Sagar_Chorage_Resume.pdf" download="Sagar_Chorage_Resume.pdf" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-brand-600/25 transition-all">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span class="hidden sm:inline">Resume PDF</span>
+            <span class="sm:hidden">PDF</span>
+          </a>
+
+          <!-- Mobile Hamburger Menu Button -->
+          <button id="mobile-btn" onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl sub-box flex items-center justify-center text-desc">
+            <i class="fa-solid fa-bars text-sm"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 px-4 pt-3 pb-5 space-y-1.5 sub-box">
+      <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-desc font-medium hover:text-brand-500">About & Vision</a>
+      <a href="#highlights" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-desc font-medium hover:text-brand-500">Flagship Architecture</a>
+      <a href="#experience" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-desc font-medium hover:text-brand-500">Professional Experience</a>
+      <a href="#projects" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-desc font-medium hover:text-brand-500">Shipped Applications (20+)</a>
+      <a href="#skills" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-desc font-medium hover:text-brand-500">Competencies Arsenal</a>
+      <a href="#resume-section" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-desc font-medium hover:text-brand-500">Curriculum Vitae</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-desc font-medium hover:text-brand-500">Get in Touch</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="hero" class="relative pt-28 sm:pt-36 pb-20 sm:pb-24 overflow-hidden">
+    <!-- Ambient Backdrop Gradient -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-gradient-to-tr from-brand-600/15 via-sky-500/10 to-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left: Bio & Leadership Pitch -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <!-- Career Status Pill -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold uppercase bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Available Immediately • Open to Technical Lead, Architect & Staff Roles
+          </div>
+
+          <!-- Main Heading -->
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-title leading-[1.15]">
+            Engineering Scalable <br class="hidden sm:inline">
+            <span class="bg-gradient-to-r from-brand-600 via-sky-500 to-indigo-600 dark:from-brand-400 dark:via-sky-300 dark:to-indigo-400 bg-clip-text text-transparent">
+              Android Architecture
+            </span> <br>
+            & Connected Mobility
+          </h1>
+
+          <!-- Value Proposition Subtitle -->
+          <p class="text-base sm:text-lg text-desc leading-relaxed max-w-2xl">
+            Technical Lead and Senior Android Engineer with <strong class="text-title font-semibold">10+ years</strong> building enterprise-grade mobile systems in Kotlin & Java (Jetpack Compose & XML). Proven track record leading large engineering squads, connected vehicle telematics, BLE speedometer mirroring, and super-apps reaching <strong class="text-brand-500 font-semibold">5M+ installs</strong>.
+          </p>
+
+          <!-- Direct Contact Metas -->
+          <div class="flex flex-wrap items-center gap-y-2 gap-x-5 text-xs sm:text-sm font-mono text-sub pt-1">
+            <span class="flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-brand-500"></i> Pune, India</span>
+            <span class="flex items-center gap-1.5"><i class="fa-solid fa-phone text-emerald-500"></i> +91 9561626196</span>
+            <span class="flex items-center gap-1.5"><i class="fa-solid fa-envelope text-indigo-500"></i> sagarchorage143@gmail.com</span>
+            <a href="https://linkedin.com/in/sagar-chorage-5b689688" target="_blank" rel="noopener noreferrer" class="hover:text-brand-500 transition-colors flex items-center gap-1.5">
+              <i class="fa-brands fa-linkedin text-blue-500"></i> linkedin.com/in/sagar-chorage
+            </a>
+          </div>
+
+          <!-- Hero Action CTAs -->
+          <div class="flex flex-wrap items-center gap-3 pt-3">
+            <a href="./Sagar_Chorage_Resume.pdf" download="Sagar_Chorage_Resume.pdf" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand-600 via-sky-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-brand-600/30 hover:scale-[1.02] active:scale-[0.98] transition-all">
+              <i class="fa-solid fa-download"></i>
+              <span>Download Official Resume</span>
+            </a>
+            <a href="#highlights" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl executive-card text-title text-sm font-medium hover:border-brand-500 transition-all">
+              <i class="fa-solid fa-diagram-project text-brand-500"></i>
+              <span>Explore Architecture</span>
+            </a>
+            <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl executive-card text-title text-sm font-medium hover:border-brand-500 transition-all">
+              <i class="fa-solid fa-cubes text-emerald-500"></i>
+              <span>View Shipped Apps (20+)</span>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Right: Executive Metrics & Domain Snapshot Card -->
+        <div class="lg:col-span-5">
+          <div class="executive-card rounded-2xl p-6 sm:p-8 space-y-6">
+            
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-wider text-sub">Executive Credentials</span>
+                <h3 class="text-lg font-bold text-title">Sagar Chorage</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-brand-500/10 border border-brand-500/20 text-brand-500 font-bold">
+                Technical Lead
+              </span>
+            </div>
+
+            <!-- 4 Metric KPI Tiles -->
+            <div class="grid grid-cols-2 gap-3.5">
+              <div class="p-4 rounded-xl sub-box">
+                <div class="text-2xl sm:text-3xl font-extrabold font-mono text-brand-500">10+</div>
+                <div class="text-xs text-sub mt-1">Years Enterprise Android & Mobile</div>
+              </div>
+              <div class="p-4 rounded-xl sub-box">
+                <div class="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-500">5M+</div>
+                <div class="text-xs text-sub mt-1">Installs on TVS Connect</div>
+              </div>
+              <div class="p-4 rounded-xl sub-box">
+                <div class="text-2xl sm:text-3xl font-extrabold font-mono text-amber-500">4.2★</div>
+                <div class="text-xs text-sub mt-1">Play Rating (120K+ Reviews)</div>
+              </div>
+              <div class="p-4 rounded-xl sub-box">
+                <div class="text-2xl sm:text-3xl font-extrabold font-mono text-indigo-500">20+</div>
+                <div class="text-xs text-sub mt-1">Shipped Commercial Apps</div>
+              </div>
+            </div>
+
+            <!-- Domain Pills -->
+            <div class="space-y-2 pt-1">
+              <div class="text-xs font-mono uppercase tracking-wider text-sub">Specialized Engineering Domains</div>
+              <div class="flex flex-wrap gap-1.5 text-xs font-mono">
+                <span class="tech-chip px-2.5 py-1 rounded-md">Connected Two-Wheeler</span>
+                <span class="tech-chip px-2.5 py-1 rounded-md">BLE Telematics</span>
+                <span class="tech-chip px-2.5 py-1 rounded-md">Speedometer Mirroring</span>
+                <span class="tech-chip px-2.5 py-1 rounded-md">Jetpack Compose</span>
+                <span class="tech-chip px-2.5 py-1 rounded-md">Clean Architecture</span>
+                <span class="tech-chip px-2.5 py-1 rounded-md">Google Maps SDK</span>
+                <span class="tech-chip px-2.5 py-1 rounded-md">Enterprise MDM</span>
+                <span class="tech-chip px-2.5 py-1 rounded-md">Gen AI Delivery</span>
+              </div>
+            </div>
+
+            <!-- Attached Resume Bar -->
+            <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+              <a href="./Sagar_Chorage_Resume.pdf" download="Sagar_Chorage_Resume.pdf" class="flex items-center justify-between p-3 rounded-xl sub-box hover:border-brand-500 group transition-all">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-red-500/10 text-red-500 flex items-center justify-center font-bold">
+                    <i class="fa-solid fa-file-pdf"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold text-title group-hover:text-brand-500 transition-colors">Sagar_Chorage_Resume.pdf</div>
+                    <div class="text-[11px] text-sub font-mono">Official PDF Document • 65 KB</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-download text-sub group-hover:text-brand-500 transition-colors"></i>
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EXECUTIVE ABOUT & ARCHITECTURE PILLARS ==================== -->
+  <section id="about" class="py-20 relative border-t border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-mono uppercase tracking-wider text-brand-500 font-bold">Leadership & Architectural Vision</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-title mt-2">
+          Architecting Resilient Platforms for Scale & Real-World Devices
+        </h2>
+        <p class="text-desc text-base sm:text-lg mt-4 leading-relaxed">
+          Over the past decade, my work has focused on solving high-stakes mobile challenges: connecting smartphones to two-wheelers and IoT hardware in noisy radio environments, refactoring legacy codebases for 5M+ active users, consolidating fragmented enterprise services into unified super-apps, and fostering engineering excellence through Clean Code, thorough reviews, and Generative AI workflows.
+        </p>
+      </div>
+
+      <!-- 4 Core Pillars Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <div class="executive-card rounded-2xl p-6 space-y-3.5">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-xl font-bold">
+            <i class="fa-solid fa-motorcycle"></i>
+          </div>
+          <h3 class="text-lg font-bold text-title">Connected Vehicle & Telematics</h3>
+          <p class="text-xs sm:text-sm text-desc leading-relaxed">
+            Pioneered BLE pairing, vehicle telemetry synchronization, and real-time screen mirroring onto digital speedometer consoles for ICE and EV platforms.
+          </p>
+          <div class="text-xs font-mono text-brand-500 font-semibold pt-1">TVS Connect & Ampere EV</div>
+        </div>
+
+        <div class="executive-card rounded-2xl p-6 space-y-3.5">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-xl font-bold">
+            <i class="fa-solid fa-cubes"></i>
+          </div>
+          <h3 class="text-lg font-bold text-title">Modular Super Apps & Clean Arch</h3>
+          <p class="text-xs sm:text-sm text-desc leading-relaxed">
+            Architected large-scale modular applications consolidating 8+ digital services, leveraging Jetpack Compose, StateFlow ViewModels, and offline-first Room caches.
+          </p>
+          <div class="text-xs font-mono text-indigo-500 font-semibold pt-1">KAUSTCentral Platform</div>
+        </div>
+
+        <div class="executive-card rounded-2xl p-6 space-y-3.5">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-xl font-bold">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h3 class="text-lg font-bold text-title">Enterprise MDM & Diagnostics</h3>
+          <p class="text-xs sm:text-sm text-desc leading-relaxed">
+            Built enterprise security policies, background compliance tracking, and hardware diagnostic suites for 500K+ enterprise devices and device-erasure workflows.
+          </p>
+          <div class="text-xs font-mono text-amber-500 font-semibold pt-1">ProMobi MDM & MobiTEST</div>
+        </div>
+
+        <div class="executive-card rounded-2xl p-6 space-y-3.5">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-xl font-bold">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <h3 class="text-lg font-bold text-title">AI-Native Delivery & Leadership</h3>
+          <p class="text-xs sm:text-sm text-desc leading-relaxed">
+            Certified in Generative AI (Dentsu 2026), applying prompt engineering to accelerate test-case generation, Clean Code refactoring, design reviews, and junior engineer mentoring.
+          </p>
+          <div class="text-xs font-mono text-emerald-500 font-semibold pt-1">Dentsu Gen AI Program</div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FLAGSHIP ARCHITECTURAL CASE STUDIES ==================== -->
+  <section id="highlights" class="py-24 relative border-t border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-mono uppercase tracking-wider text-brand-500 font-bold">Flagship Case Studies</span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-title mt-2">
+          Deep Engineering Breakthroughs
+        </h2>
+        <p class="text-sub text-base sm:text-lg mt-3">
+          Detailed technical solutions to complex challenges in connected automotive telematics, super-apps, hardware diagnostics, and cross-platform mobile delivery.
+        </p>
+      </div>
+
+      <!-- Case Studies 6-Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Case Study 1: TVS Connect -->
+        <div class="executive-card rounded-2xl p-7 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded text-xs font-mono font-bold bg-brand-500/10 text-brand-500 border border-brand-500/20">
+                Connected Vehicle • 5M+ Installs
+              </span>
+              <span class="text-xs text-amber-500 font-mono font-bold"><i class="fa-solid fa-star"></i> 4.2 / 120k</span>
+            </div>
+            <h3 class="text-xl font-bold text-title">
+              TVS Connect — Enterprise Two-Wheeler Platform
+            </h3>
+            <p class="text-sm text-desc leading-relaxed">
+              Led the Android engineering team for TVS Motor Company’s flagship connected vehicle platform supporting both ICE (petrol) and EV two-wheelers.
+            </p>
+            
+            <div class="space-y-2 pt-2 text-xs text-desc">
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-brand-500 mt-1"></i>
+                <span><strong>BLE Telematics:</strong> Architected real-time Bluetooth pairing and packet transmission to stream live RPM, battery, fuel level, and diagnostics.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-brand-500 mt-1"></i>
+                <span><strong>Console Screen Mirroring:</strong> Developed turn-by-turn navigation mirroring between smartphone and the digital speedometer console.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-brand-500 mt-1"></i>
+                <span><strong>Unified Multi-Variant Flavors:</strong> Managed ICE and EV variants from a single robust codebase using Gradle build variants.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-6 border-t border-slate-200 dark:border-slate-800 mt-6 flex flex-wrap gap-1.5 text-xs font-mono">
+            <span class="tech-chip px-2 py-0.5 rounded">Kotlin</span>
+            <span class="tech-chip px-2 py-0.5 rounded">BLE Telematics</span>
+            <span class="tech-chip px-2 py-0.5 rounded">Screen Mirroring</span>
+            <span class="tech-chip px-2 py-0.5 rounded">Gradle Flavors</span>
+          </div>
+        </div>
+
+        <!-- Case Study 2: KAUSTCentral Super App -->
+        <div class="executive-card rounded-2xl p-7 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded text-xs font-mono font-bold bg-indigo-500/10 text-indigo-500 border border-indigo-500/20">
+                Super App • Greenfield Architecture
+              </span>
+              <span class="text-xs text-amber-500 font-mono font-bold"><i class="fa-solid fa-star"></i> 4.5 / 5.0</span>
+            </div>
+            <h3 class="text-xl font-bold text-title">
+              KAUSTCentral — Smart Campus Super App & Transit
+            </h3>
+            <p class="text-sm text-desc leading-relaxed">
+              Architected and built a smart-campus super app from scratch, unifying eight digital services into an enterprise-grade cohesive platform.
+            </p>
+            
+            <div class="space-y-2 pt-2 text-xs text-desc">
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-indigo-500 mt-1"></i>
+                <span><strong>Modern Reactive UI:</strong> Built with Jetpack Compose, StateFlow ViewModels, and Clean Architecture for declarative state management.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-indigo-500 mt-1"></i>
+                <span><strong>Ride-Hailing Transit Module:</strong> Designed an Ola/Uber-style on-campus transit system with Google Maps SDK and live GPS bus/cab tracking.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-indigo-500 mt-1"></i>
+                <span><strong>Multi-Tenant Services:</strong> Modular subsystems for dining, housing, parking, digital ID, and events with secure role-based auth.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-6 border-t border-slate-200 dark:border-slate-800 mt-6 flex flex-wrap gap-1.5 text-xs font-mono">
+            <span class="tech-chip px-2 py-0.5 rounded">Jetpack Compose</span>
+            <span class="tech-chip px-2 py-0.5 rounded">Google Maps SDK</span>
+            <span class="tech-chip px-2 py-0.5 rounded">StateFlow</span>
+            <span class="tech-chip px-2 py-0.5 rounded">Clean Architecture</span>
+          </div>
+        </div>
+
+        <!-- Case Study 3: Ampere & GEM Electric Scooter -->
+        <div class="executive-card rounded-2xl p-7 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded text-xs font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                EV Mobility • IoT & Infotainment
+              </span>
+              <span class="text-xs text-sub font-mono">10K+ Installs</span>
+            </div>
+            <h3 class="text-xl font-bold text-title">
+              Ampere / GEM Electric Scooter — EV Companion
+            </h3>
+            <p class="text-sm text-desc leading-relaxed">
+              Developed the companion Android application connecting riders with electric scooters via Bluetooth for telemetry and cluster control.
+            </p>
+            
+            <div class="space-y-2 pt-2 text-xs text-desc">
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                <span><strong>Live EV Telemetry:</strong> State of Charge (SoC), estimated remaining range, day-wise trip analytics, and charging status.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                <span><strong>Infotainment & Controls:</strong> Handled Bluetooth audio streaming, phone call controls, and navigation cues beamed straight to the vehicle dashboard.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                <span><strong>Reliable Background Sync:</strong> Foreground services and reconnect handlers ensuring seamless pairing when approaching the scooter.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-6 border-t border-slate-200 dark:border-slate-800 mt-6 flex flex-wrap gap-1.5 text-xs font-mono">
+            <span class="tech-chip px-2 py-0.5 rounded">Bluetooth LE</span>
+            <span class="tech-chip px-2 py-0.5 rounded">EV Telematics</span>
+            <span class="tech-chip px-2 py-0.5 rounded">Cluster Sync</span>
+            <span class="tech-chip px-2 py-0.5 rounded">Foreground Service</span>
+          </div>
+        </div>
+
+        <!-- Case Study 4: CEAT Specialty Connect -->
+        <div class="executive-card rounded-2xl p-7 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded text-xs font-mono font-bold bg-amber-500/10 text-amber-500 border border-amber-500/20">
+                Industrial Engineering • React Native
+              </span>
+              <span class="text-xs text-sub font-mono">Cross-Platform</span>
+            </div>
+            <h3 class="text-xl font-bold text-title">
+              CEAT Specialty Connect — Off-Highway Tyre Suite
+            </h3>
+            <p class="text-sm text-desc leading-relaxed">
+              Delivered a cross-platform application providing product recommendations and industrial engineering calculations for CEAT's Off-Highway Tyre (OTR) portfolio.
+            </p>
+            
+            <div class="space-y-2 pt-2 text-xs text-desc">
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-amber-500 mt-1"></i>
+                <span><strong>Mathematical Calculation Engines:</strong> Built custom TKPH (Tonne Kilometres Per Hour) and Load Table calculators for operational safety.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-amber-500 mt-1"></i>
+                <span><strong>Offline Data Catalog:</strong> Fast searchable specifications and tyre recommendation wizard accessible in remote mining and agricultural areas.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-amber-500 mt-1"></i>
+                <span><strong>Cross-Platform Parity:</strong> Shared business logic across Android and iOS while preserving native touch and performance.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-6 border-t border-slate-200 dark:border-slate-800 mt-6 flex flex-wrap gap-1.5 text-xs font-mono">
+            <span class="tech-chip px-2 py-0.5 rounded">React Native</span>
+            <span class="tech-chip px-2 py-0.5 rounded">TKPH Engine</span>
+            <span class="tech-chip px-2 py-0.5 rounded">Offline Storage</span>
+            <span class="tech-chip px-2 py-0.5 rounded">OTR Analytics</span>
+          </div>
+        </div>
+
+        <!-- Case Study 5: ProMobi MDM & IMEI MobiTEST -->
+        <div class="executive-card rounded-2xl p-7 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded text-xs font-mono font-bold bg-purple-500/10 text-purple-500 border border-purple-500/20">
+                Enterprise MDM • Security & OS
+              </span>
+              <span class="text-xs text-sub font-mono">500K+ Installs</span>
+            </div>
+            <h3 class="text-xl font-bold text-title">
+              Enterprise Mobile Device Management (MDM) & Diagnostics
+            </h3>
+            <p class="text-sm text-desc leading-relaxed">
+              Developed low-level Android modules for remote management, device compliance, hardware diagnostics, and secure data erasure across 500k+ devices.
+            </p>
+            
+            <div class="space-y-2 pt-2 text-xs text-desc">
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-purple-500 mt-1"></i>
+                <span><strong>Security & Lockdown:</strong> Implemented device administration policies, remote lock, kiosk mode, and app restriction engines.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-purple-500 mt-1"></i>
+                <span><strong>Battery-Optimized Background Services:</strong> Optimized GPS location tracking and Firebase Cloud Messaging for persistent policy updates.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-purple-500 mt-1"></i>
+                <span><strong>Automated Diagnostics:</strong> Built MobiTEST for hardware grading, audio/sensor tests, activation-lock verification, and DoD-grade erasure.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-6 border-t border-slate-200 dark:border-slate-800 mt-6 flex flex-wrap gap-1.5 text-xs font-mono">
+            <span class="tech-chip px-2 py-0.5 rounded">Device Admin API</span>
+            <span class="tech-chip px-2 py-0.5 rounded">Hardware Diagnostics</span>
+            <span class="tech-chip px-2 py-0.5 rounded">FCM</span>
+            <span class="tech-chip px-2 py-0.5 rounded">DoD Data Erasure</span>
+          </div>
+        </div>
+
+        <!-- Case Study 6: AI-Assisted Delivery & Leadership -->
+        <div class="executive-card rounded-2xl p-7 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded text-xs font-mono font-bold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+                AI-Native Engineering • Mentorship
+              </span>
+              <span class="text-xs text-cyan-600 dark:text-cyan-400 font-mono font-bold">Dentsu 2026</span>
+            </div>
+            <h3 class="text-xl font-bold text-title">
+              AI-Native Delivery, Team Mentoring & Code Hygiene
+            </h3>
+            <p class="text-sm text-desc leading-relaxed">
+              Championed Generative AI workflows, automated test-case generation, and clean architectural refactoring across multi-developer squads.
+            </p>
+            
+            <div class="space-y-2 pt-2 text-xs text-desc">
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-cyan-500 mt-1"></i>
+                <span><strong>Gen AI Workflows:</strong> Applied prompt engineering to accelerate boilerplate reduction, regex & algorithm synthesis, and technical documentation.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-cyan-500 mt-1"></i>
+                <span><strong>Automated Testing:</strong> Mentored team on JUnit and Espresso test suite creation, shifting quality left and cutting regressions.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-cyan-500 mt-1"></i>
+                <span><strong>Architecture Reviews:</strong> Guided architecture decisions, effort estimation, and open code review culture across distributed engineers.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-6 border-t border-slate-200 dark:border-slate-800 mt-6 flex flex-wrap gap-1.5 text-xs font-mono">
+            <span class="tech-chip px-2 py-0.5 rounded">Prompt Engineering</span>
+            <span class="tech-chip px-2 py-0.5 rounded">JUnit / Espresso</span>
+            <span class="tech-chip px-2 py-0.5 rounded">Code Reviews</span>
+            <span class="tech-chip px-2 py-0.5 rounded">Clean Code</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== DELIVERED APPLICATIONS GALLERY (20+ SHIPPED APPS) ==================== -->
+  <section id="projects" class="py-24 relative border-t border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-brand-500 font-bold">Shipped Commercial Products</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-title mt-1">
+            Production Applications (20+ Shipped)
+          </h2>
+          <p class="text-sub text-sm sm:text-base mt-2 max-w-2xl">
+            A comprehensive catalog of over 20 commercial, enterprise, and mobility applications deployed to millions of consumers and corporate workforces globally.
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterCatalog('all')" class="catalog-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold bg-brand-600 text-white transition-all shadow-sm">All (22)</button>
+          <button onclick="filterCatalog('vehicle')" class="catalog-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold sub-box text-desc hover:text-brand-500 transition-all">Connected & EV (6)</button>
+          <button onclick="filterCatalog('superapp')" class="catalog-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold sub-box text-desc hover:text-brand-500 transition-all">Super Apps & Transit (4)</button>
+          <button onclick="filterCatalog('security')" class="catalog-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold sub-box text-desc hover:text-brand-500 transition-all">MDM & Security (5)</button>
+          <button onclick="filterCatalog('tools')" class="catalog-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold sub-box text-desc hover:text-brand-500 transition-all">Industrial & Utilities (7)</button>
+        </div>
+      </div>
+
+      <!-- 22 Apps Catalog Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="catalog-grid">
+        
+        <!-- App 1: TVS Connect -->
+        <div class="catalog-item vehicle executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-motorcycle"></i>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold text-emerald-500">5M+ Installs</span>
+              <div class="text-[11px] font-mono text-amber-500"><i class="fa-solid fa-star"></i> 4.2 (120k+)</div>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-title">TVS Connect</h3>
+          <p class="text-xs text-desc leading-relaxed">
+            Enterprise two-wheeler companion app connecting ICE & EV motorcycles via BLE for telemetry, ride diagnostics, and console speedometer mirroring.
+          </p>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-brand-500 font-mono font-semibold">TVS Motor • Dentsu</span>
+            <a href="https://play.google.com/store/apps/details?id=com.tvsm.connect" target="_blank" rel="noopener noreferrer" class="text-sub hover:text-brand-500 flex items-center gap-1 font-semibold">
+              <span>Google Play</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- App 2: KAUSTCentral -->
+        <div class="catalog-item superapp executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold text-emerald-500">10K+ Installs</span>
+              <div class="text-[11px] font-mono text-amber-500"><i class="fa-solid fa-star"></i> 4.5 / 5.0</div>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-title">KAUSTCentral Super App</h3>
+          <p class="text-xs text-desc leading-relaxed">
+            Smart-campus super app consolidating 8+ digital services (dining, parking, digital ID, events) built with Jetpack Compose and StateFlow.
+          </p>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-indigo-500 font-mono font-semibold">Smart Campus • Dentsu</span>
+            <a href="https://play.google.com/store" target="_blank" rel="noopener noreferrer" class="text-sub hover:text-indigo-500 flex items-center gap-1 font-semibold">
+              <span>Play Store</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- App 3: Ampere Electric Scooter -->
+        <div class="catalog-item vehicle executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold text-emerald-500">10K+ Installs</span>
+              <span class="text-[11px] font-mono text-sub block">EV Mobility</span>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-title">Ampere Electric Scooter</h3>
+          <p class="text-xs text-desc leading-relaxed">
+            Bluetooth connected EV companion app calculating battery state-of-charge, trip summaries, and vehicle dashboard infotainment controls.
+          </p>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-emerald-500 font-mono font-semibold">Ampere EV • Dentsu</span>
+            <span class="text-sub font-mono">Production App</span>
+          </div>
+        </div>
+
+        <!-- App 4: GEM Electric Scooter -->
+        <div class="catalog-item vehicle executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-500 flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-charging-station"></i>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold text-teal-500">Commercial EV</span>
+              <span class="text-[11px] font-mono text-sub block">Fleet IoT</span>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-title">GEM Electric Two-Wheeler</h3>
+          <p class="text-xs text-desc leading-relaxed">
+            Connected EV rider client monitoring real-time battery cell health, GPS anti-theft geofencing, and remote vehicle lock commands.
+          </p>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-teal-500 font-mono font-semibold">EV Telematics</span>
+            <span class="text-sub font-mono">Commercial App</span>
+          </div>
+        </div>
+
+        <!-- App 5: TVS SmartXonnect Screen Mirroring -->
+        <div class="catalog-item vehicle executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-tv"></i>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold text-sky-500">Automotive Engine</span>
+              <span class="text-[11px] font-mono text-sub block">Speedometer</span>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-title">SmartXonnect Console Engine</h3>
+          <p class="text-xs text-desc leading-relaxed">
+            Sub-second Bluetooth screen mirroring pipeline pushing turn-by-turn navigation arrows and incoming caller IDs onto motorcycle consoles.
+          </p>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-sky-500 font-mono font-semibold">TVS Motor Subsystem</span>
+            <span class="text-sub font-mono">Automotive</span>
+          </div>
+        </div>
+
+        <!-- App 6: TVS Rider Telematics Logger -->
+        <div class="catalog-item vehicle executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold text-cyan-500">IoT Telemetry</span>
+              <span class="text-[11px] font-mono text-sub block">Lean & Speed</span>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-title">TVS Rider Telemetry Logger</h3>
+          <p class="text-xs text-desc leading-relaxed">
+            High-frequency data recorder capturing vehicle lean angle, top speed, lap times, and braking efficiency for track riders.
+          </p>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-cyan-500 font-mono font-semibold">Performance Analytics</span>
+            <span class="text-sub font-mono">Companion Module</span>
+          </div>
+        </div>
+
+        <!-- App 7: ProMobi Scalefusion MDM Platform -->
+        <div class="catalog-item security executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold text-emerald-500">500K+ Installs</span>
+              <div class="text-[11px] font-mono text-amber-500"><i class="fa-solid fa-star"></i> 3.7★ (5.6k)</div>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-title">Mobile Device Management (MDM)</h3>
+          <p class="text-xs text-desc leading-relaxed">
+            Enterprise MDM platform enforcing device lockdown, remote lock/wipe, kiosk restrictions, and battery-optimized GPS tracking.
+          </p>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-purple-500 font-mono font-semibold">ProMobi Technologies</span>
+            <span class="text-sub font-mono">500k+ Devices</span>
+          </div>
+        </div>
+
+        <!-- App 8: IMEI MobiTEST Hardware Diagnostic Suite -->
+        <div class="catalog-item security executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-microchip"></i>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold text-rose-500">Sole Developer</span>
+              <span class="text-[11px] font-mono text-sub block">IMEI Ltd</span>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-title">MobiTEST Diagnostic Suite</h3>
+          <p class="text-xs text-desc leading-relaxed">
+            Guided hardware testing evaluating device touchscreen pixels, gyroscope, audio, cameras, Bluetooth, WiFi, and component health.
+          </p>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-rose-500 font-mono font-semibold">Device Diagnostics</span>
+            <span class="text-sub font-mono">Enterprise Solution</span>
+          </div>
+        </div>
+
+        <!-- App 9: MobiWipe DoD Data Sanitization -->
+        <div class="catalog-item security executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-red-500/10 text-red-500 flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-trash-can"></i>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold text-red-500">DoD-Compliant</span>
+              <span class="text-[11px] font-mono text-sub block">Security</span>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-title">MobiWipe Data Erasure</h3>
+          <p class="text-xs text-desc leading-relaxed">
+            Military-grade mobile device data sanitization module implementing DoD 5220.22-M overwrite standards for corporate asset disposal.
+          </p>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-red-500 font-mono font-semibold">IMEI Ltd Security</span>
+            <span class="text-sub font-mono">DoD Sanitization</span>
+          </div>
+        </div>
+
+        <!-- App 10: Enterprise Kiosk Lockdown Launcher -->
+        <div class="catalog-item security executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-500 flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-lock"></i>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold text-orange-500">MDM Lockdown</span>
+              <span class="text-[11px] font-mono text-sub block">Single App Mode</span>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-title">Enterprise Kiosk Launcher</h3>
+          <p class="text-xs text-desc leading-relaxed">
+            Custom Android Home Launcher locking enterprise devices into single-app or multi-app approved suites for logistics and retail POS.
+          </p>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-orange-500 font-mono font-semibold">ProMobi Scalefusion</span>
+            <span class="text-sub font-mono">MDM Kiosk</span>
+          </div>
+        </div>
+
+        <!-- App 11: PushPolicy FCM Dispatcher Client -->
+        <div class="catalog-item security executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-cloud-arrow-down"></i>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold text-amber-500">Real-Time Sync</span>
+              <span class="text-[11px] font-mono text-sub block">Firebase FCM</span>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-title">PushPolicy FCM Engine</h3>
+          <p class="text-xs text-desc leading-relaxed">
+            Low-latency background daemon receiving Firebase Cloud Messaging commands to trigger instant camera lock, password resets, and geofencing.
+          </p>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-amber-500 font-mono font-semibold">Enterprise Security</span>
+            <span class="text-sub font-mono">FCM Client</span>
+          </div>
+        </div>
+
+        <!-- App 12: KAUST Transit & Ride-Hailing Module -->
+        <div class="catalog-item superapp executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-car-side"></i>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold text-blue-500">Ola/Uber Style</span>
+              <span class="text-[11px] font-mono text-sub block">Google Maps SDK</span>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-title">KAUST Campus Transit</h3>
+          <p class="text-xs text-desc leading-relaxed">
+            Real-time campus ride-hailing transit system featuring live bus/cab GPS tracking, route scheduling, and driver ETA calculations.
+          </p>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-blue-500 font-mono font-semibold">KAUST Super App</span>
+            <span class="text-sub font-mono">Live Transit</span>
+          </div>
+        </div>
+
+        <!-- App 13: Smart Attendance & Digital Campus ID -->
+        <div class="catalog-item superapp executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-500 flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-id-badge"></i>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold text-violet-500">Digital ID</span>
+              <span class="text-[11px] font-mono text-sub block">NFC & QR</span>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-title">Digital Campus ID & Gate Pass</h3>
+          <p class="text-xs text-desc leading-relaxed">
+            Encrypted digital identity module supporting NFC contact and rotating QR tokens for building access, parking gates, and faculty authentication.
+          </p>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-violet-500 font-mono font-semibold">Campus Security</span>
+            <span class="text-sub font-mono">Digital ID</span>
+          </div>
+        </div>
+
+        <!-- App 14: Campus Dining & Table Reservation Engine -->
+        <div class="catalog-item superapp executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-pink-500/10 text-pink-500 flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-utensils"></i>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold text-pink-500">Dining Portal</span>
+              <span class="text-[11px] font-mono text-sub block">Multi-Vendor</span>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-title">KAUST Dining & Meal Booking</h3>
+          <p class="text-xs text-desc leading-relaxed">
+            High-concurrency meal ordering, dining hall table booking, and cashless campus meal-plan wallet integration for university residents.
+          </p>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-pink-500 font-mono font-semibold">Campus Commerce</span>
+            <span class="text-sub font-mono">Super App Subsystem</span>
+          </div>
+        </div>
+
+        <!-- App 15: CEAT Specialty Connect (OTR Tyre App) -->
+        <div class="catalog-item tools executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-truck-monster"></i>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold text-amber-500">React Native</span>
+              <span class="text-[11px] font-mono text-sub block">Industrial</span>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-title">CEAT Specialty Connect</h3>
+          <p class="text-xs text-desc leading-relaxed">
+            Cross-platform engineering product catalog and recommendation engine for CEAT’s Off-Highway Tyre (OTR) agricultural and mining vehicles.
+          </p>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-amber-500 font-mono font-semibold">CEAT Tyres • Dentsu</span>
+            <span class="text-sub font-mono">Cross-Platform</span>
+          </div>
+        </div>
+
+        <!-- App 16: OTR TKPH Mining Calculator -->
+        <div class="catalog-item tools executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-yellow-500/10 text-yellow-500 flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-calculator"></i>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold text-yellow-500">TKPH Engine</span>
+              <span class="text-[11px] font-mono text-sub block">Mining Safety</span>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-title">TKPH Mining Safety Engine</h3>
+          <p class="text-xs text-desc leading-relaxed">
+            Specialized engineering calculator estimating Tonne Kilometres Per Hour to prevent catastrophic tyre overheating under extreme haul loads.
+          </p>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-yellow-500 font-mono font-semibold">CEAT Calculation Core</span>
+            <span class="text-sub font-mono">Math Engine</span>
+          </div>
+        </div>
+
+        <!-- App 17: Load Table Inflation Estimator -->
+        <div class="catalog-item tools executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-lime-500/10 text-lime-600 dark:text-lime-400 flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-weight-hanging"></i>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold text-lime-600 dark:text-lime-400">Load Matrix</span>
+              <span class="text-[11px] font-mono text-sub block">Pressure PSI</span>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-title">Load Table & PSI Optimizer</h3>
+          <p class="text-xs text-desc leading-relaxed">
+            Interactive tyre pressure recommendation matrix matching axle load weights, vehicle speeds, and terrain resistance for mining dump trucks.
+          </p>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-lime-600 dark:text-lime-400 font-mono font-semibold">Heavy Equipment</span>
+            <span class="text-sub font-mono">Offline Engine</span>
+          </div>
+        </div>
+
+        <!-- App 18: Offline-First Field Survey Application -->
+        <div class="catalog-item tools executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-500 flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-clipboard-check"></i>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold text-emerald-500">10K+ Installs</span>
+              <div class="text-[11px] font-mono text-amber-500"><i class="fa-solid fa-star"></i> 4.2★</div>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-title">Offline Field Survey App</h3>
+          <p class="text-xs text-desc leading-relaxed">
+            Enterprise field data collection client with dynamic schemas, SQLite/Room local caching, GPS geotagging, and background REST API sync.
+          </p>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-teal-500 font-mono font-semibold">ProMobi Technologies</span>
+            <span class="text-sub font-mono">Offline-First</span>
+          </div>
+        </div>
+
+        <!-- App 19: MobiGrade Automated Smartphone Grader -->
+        <div class="catalog-item tools executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-award"></i>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold text-indigo-500">Re-commerce</span>
+              <span class="text-[11px] font-mono text-sub block">A/B/C Grading</span>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-title">MobiGrade Device Grading</h3>
+          <p class="text-xs text-desc leading-relaxed">
+            Algorithmic smartphone trade-in assessment software calculating cosmetic and operational grading scores for wholesale device processors.
+          </p>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-indigo-500 font-mono font-semibold">IMEI Ltd Re-commerce</span>
+            <span class="text-sub font-mono">Automated Grading</span>
+          </div>
+        </div>
+
+        <!-- App 20: EV Battery Cell Voltage & Health Monitor -->
+        <div class="catalog-item vehicle executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-car-battery"></i>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold text-emerald-500">BMS Telemetry</span>
+              <span class="text-[11px] font-mono text-sub block">EV Battery</span>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-title">EV BMS Telemetry Monitor</h3>
+          <p class="text-xs text-desc leading-relaxed">
+            Low-level Bluetooth diagnostic logger reading individual battery pack cell voltages, charge cycles, and thermal overheating alerts.
+          </p>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-emerald-500 font-mono font-semibold">Electric Mobility</span>
+            <span class="text-sub font-mono">BMS Diagnostics</span>
+          </div>
+        </div>
+
+        <!-- App 21: Bluetooth Low Energy Beacon Asset Locator -->
+        <div class="catalog-item tools executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-satellite-dish"></i>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold text-sky-500">BLE iBeacon</span>
+              <span class="text-[11px] font-mono text-sub block">Indoor Tracking</span>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-title">BLE Beacon Asset Locator</h3>
+          <p class="text-xs text-desc leading-relaxed">
+            Indoor proximity and asset tracking client analyzing Bluetooth RSSI signal strengths to pinpoint equipment inside industrial warehouses.
+          </p>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-sky-500 font-mono font-semibold">Indoor Micro-Location</span>
+            <span class="text-sub font-mono">BLE Scanner</span>
+          </div>
+        </div>
+
+        <!-- App 22: Retail Inventory Barcode & Scanner Client -->
+        <div class="catalog-item tools executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-barcode"></i>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold text-purple-500">Retail Tech</span>
+              <span class="text-[11px] font-mono text-sub block">Camera2 API</span>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-title">Retail Inventory Fast Scanner</h3>
+          <p class="text-xs text-desc leading-relaxed">
+            High-speed barcode and QR inventory scanning client optimized with Camera2 and ML Kit for continuous warehouse stock audit workflows.
+          </p>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-purple-500 font-mono font-semibold">Enterprise Retail</span>
+            <span class="text-sub font-mono">Barcode Scanner</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== CAREER TIMELINE / PROFESSIONAL EXPERIENCE ==================== -->
+  <section id="experience" class="py-24 relative border-t border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-mono uppercase tracking-wider text-brand-500 font-bold">Track Record</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-title mt-2">
+          Professional Experience
+        </h2>
+        <p class="text-sub text-sm sm:text-base mt-2">
+          A decade of continuous engineering, technical leadership, and production impact.
+        </p>
+      </div>
+
+      <!-- Chronological Experience Timeline -->
+      <div class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-14">
+        
+        <!-- Experience Item 1: Dentsu -->
+        <div class="relative group">
+          <div class="absolute -left-[35px] sm:-left-[51px] top-1.5 w-6 h-6 rounded-full bg-brand-500 border-4 border-slate-50 dark:border-carbon-950 flex items-center justify-center text-[10px] text-white"></div>
+          
+          <div class="executive-card rounded-2xl p-6 sm:p-8 space-y-4">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-wide text-brand-500 font-bold">Technical Lead & Senior Software Engineer</span>
+                <h3 class="text-xl sm:text-2xl font-bold text-title">Dentsu</h3>
+                <div class="text-xs text-sub">Pune, India</div>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-brand-500/10 text-brand-500 border border-brand-500/30 font-bold">
+                Mar 2021 – Present
+              </span>
+            </div>
+
+            <p class="text-sm text-desc leading-relaxed">
+              Leading the Android engineering initiatives across connected mobility, automotive telematics, smart campus super-apps, and industrial IoT solutions.
+            </p>
+
+            <div class="space-y-4 pt-2">
+              <div class="p-4 rounded-xl sub-box space-y-2">
+                <div class="flex items-center justify-between">
+                  <h4 class="text-sm font-bold text-title flex items-center gap-2">
+                    <i class="fa-solid fa-motorcycle text-brand-500"></i> TVS Connect — Enterprise Two-Wheeler Platform
+                  </h4>
+                  <span class="text-xs font-mono text-emerald-500 font-bold">5M+ Installs • 4.2★</span>
+                </div>
+                <ul class="list-disc list-inside text-xs text-desc space-y-1.5 leading-relaxed">
+                  <li>Worked on and led the Android team for TVS Connect, a large enterprise connected-vehicle app for TVS Motor Company supporting both ICE (petrol) and EV two-wheeler platforms.</li>
+                  <li>Guided architecture decisions, code reviews, and releases across a large cross-functional team, mentoring engineers on maintainable Android practices and Clean Code standards.</li>
+                  <li>Analyzed feature requirements, identified missing information, estimated effort, and prepared detail design for implementation across a large codebase with ICE and EV variants.</li>
+                  <li>Developed Bluetooth pairing and telematics integration that lets riders connect the app to onboard vehicle systems and view live vehicle data.</li>
+                  <li>Built screen-mirroring between the mobile app and the vehicle’s digital speedometer console for turn-by-turn navigation.</li>
+                  <li>Managed ICE and EV variants from a single codebase using Gradle build variants and product flavors, handling differences in telematics data and vehicle communication protocols.</li>
+                </ul>
+              </div>
+
+              <div class="p-4 rounded-xl sub-box space-y-2">
+                <div class="flex items-center justify-between">
+                  <h4 class="text-sm font-bold text-title flex items-center gap-2">
+                    <i class="fa-solid fa-building-columns text-indigo-500"></i> KAUSTCentral — Smart Campus Super App
+                  </h4>
+                  <span class="text-xs font-mono text-indigo-500 font-bold">10K+ Installs • 4.5★</span>
+                </div>
+                <ul class="list-disc list-inside text-xs text-desc space-y-1.5 leading-relaxed">
+                  <li>Developed a smart-campus super app from scratch, consolidating eight-plus digital services into a single platform (10K+ installs, 4.5/5 rating).</li>
+                  <li>Built core Android features using Kotlin, Jetpack Compose, StateFlow-backed ViewModels, MVVM, and Clean Architecture.</li>
+                  <li>Built an Ola/Uber-style transportation module with Google Maps integration, live location, and real-time tracking for campus mobility.</li>
+                  <li>Delivered modular features for dining, events, parking, digital ID, housing, recreation, and campus services.</li>
+                </ul>
+              </div>
+
+              <div class="p-4 rounded-xl sub-box space-y-2">
+                <div class="flex items-center justify-between">
+                  <h4 class="text-sm font-bold text-title flex items-center gap-2">
+                    <i class="fa-solid fa-bolt text-emerald-500"></i> Ampere EV & CEAT Specialty Connect
+                  </h4>
+                  <span class="text-xs font-mono text-sub">EV Mobility & Cross-Platform</span>
+                </div>
+                <ul class="list-disc list-inside text-xs text-desc space-y-1.5 leading-relaxed">
+                  <li>Developed companion app connecting users with their electric scooter via Bluetooth, implementing battery status, range, trip info, and dashboard music/call controls.</li>
+                  <li>Delivered cross-platform React Native app for CEAT Off-Highway Tyres, building mathematical Load Table and TKPH calculators for mining safety.</li>
+                  <li>Applied Generative AI and prompt engineering to speed up code generation, refactoring, debugging, test-case creation, and technical documentation.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 pt-2 text-xs font-mono">
+              <span class="tech-chip px-2 py-0.5 rounded">Kotlin</span>
+              <span class="tech-chip px-2 py-0.5 rounded">Jetpack Compose</span>
+              <span class="tech-chip px-2 py-0.5 rounded">BLE & Telematics</span>
+              <span class="tech-chip px-2 py-0.5 rounded">Clean Architecture</span>
+              <span class="tech-chip px-2 py-0.5 rounded">React Native</span>
+              <span class="tech-chip px-2 py-0.5 rounded">Gen AI Delivery</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience Item 2: IMEI Ltd -->
+        <div class="relative group">
+          <div class="absolute -left-[35px] sm:-left-[51px] top-1.5 w-6 h-6 rounded-full bg-slate-400 dark:bg-slate-700 border-4 border-slate-50 dark:border-carbon-950 flex items-center justify-center text-[10px] text-white"></div>
+          
+          <div class="executive-card rounded-2xl p-6 sm:p-8 space-y-4">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-wide text-sub font-bold">Android Application Developer</span>
+                <h3 class="text-xl sm:text-2xl font-bold text-title">IMEI Ltd</h3>
+                <div class="text-xs text-sub">Remote</div>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-mono sub-box text-desc font-bold">
+                Jan 2020 – Feb 2021
+              </span>
+            </div>
+
+            <p class="text-sm text-desc leading-relaxed">
+              Served as the sole Android developer, owning application development, integration, testing, deployment, and maintenance of mobile-device processing solutions.
+            </p>
+
+            <ul class="list-disc list-inside text-xs sm:text-sm text-desc space-y-2 leading-relaxed">
+              <li>Developed <strong>MobiTEST</strong> for guided hardware, connectivity, screen, sound, sensor, and device-functionality tests.</li>
+              <li>Implemented automated diagnostics, device grading algorithms, blocklist/activation-lock checks, and compliance verifications.</li>
+              <li>Engineered secure device data-erasure workflows adhering to rigorous international data privacy protocols.</li>
+            </ul>
+
+            <div class="flex flex-wrap gap-1.5 pt-2 text-xs font-mono">
+              <span class="tech-chip px-2 py-0.5 rounded">Android SDK</span>
+              <span class="tech-chip px-2 py-0.5 rounded">Hardware Testing</span>
+              <span class="tech-chip px-2 py-0.5 rounded">Sensors & Cameras</span>
+              <span class="tech-chip px-2 py-0.5 rounded">Data Sanitization</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience Item 3: ProMobi Technologies -->
+        <div class="relative group">
+          <div class="absolute -left-[35px] sm:-left-[51px] top-1.5 w-6 h-6 rounded-full bg-slate-400 dark:bg-slate-700 border-4 border-slate-50 dark:border-carbon-950 flex items-center justify-center text-[10px] text-white"></div>
+          
+          <div class="executive-card rounded-2xl p-6 sm:p-8 space-y-4">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-wide text-sub font-bold">Software Engineer</span>
+                <h3 class="text-xl sm:text-2xl font-bold text-title">ProMobi Technologies</h3>
+                <div class="text-xs text-sub">Pune, India</div>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-mono sub-box text-desc font-bold">
+                Aug 2016 – Dec 2019
+              </span>
+            </div>
+
+            <p class="text-sm text-desc leading-relaxed">
+              Engineered core security and device management services for an enterprise MDM platform serving 500K+ devices globally.
+            </p>
+
+            <ul class="list-disc list-inside text-xs sm:text-sm text-desc space-y-2 leading-relaxed">
+              <li><strong>Mobile Device Management (500K+ downloads, 3.7★):</strong> Developed Android modules for device security, remote lock, and application-restriction policies for an enterprise MDM platform.</li>
+              <li>Implemented background services for location tracking, device compliance, and reporting; integrated Firebase Cloud Messaging for real-time policy updates.</li>
+              <li>Optimized background processing and device operations to improve battery efficiency on managed enterprise devices.</li>
+              <li><strong>Survey Application (10K+ downloads, 4.2★):</strong> Developed an offline-first Android survey application using SQLite/Room with dynamic forms, auto-save drafts, and REST API sync.</li>
+            </ul>
+
+            <div class="flex flex-wrap gap-1.5 pt-2 text-xs font-mono">
+              <span class="tech-chip px-2 py-0.5 rounded">MDM / Device Admin</span>
+              <span class="tech-chip px-2 py-0.5 rounded">Background Services</span>
+              <span class="tech-chip px-2 py-0.5 rounded">SQLite / Room</span>
+              <span class="tech-chip px-2 py-0.5 rounded">Firebase FCM</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== COMPETENCIES ARSENAL ==================== -->
+  <section id="skills" class="py-24 relative border-t border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-mono uppercase tracking-wider text-brand-500 font-bold">Technical Arsenal</span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-title mt-2">
+          Skills & Architectural Mastery
+        </h2>
+        <p class="text-sub text-sm sm:text-base mt-3">
+          Categorized breakdown of technologies, frameworks, hardware protocols, and leadership practices honed over 10+ years.
+        </p>
+      </div>
+
+      <!-- Skills Matrix 6-Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <div class="executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div class="w-9 h-9 rounded-lg bg-brand-500/10 text-brand-500 flex items-center justify-center font-bold">
+              <i class="fa-brands fa-android text-lg"></i>
+            </div>
+            <h3 class="font-bold text-title text-base">Android & Modern UI</h3>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-1 text-xs font-mono">
+            <span class="tech-chip px-2.5 py-1 rounded">Jetpack Compose</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Kotlin & Java</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Coroutines & Flow</span>
+            <span class="tech-chip px-2.5 py-1 rounded">StateFlow / SharedFlow</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Android SDK</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Material Design 3</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Custom Views</span>
+            <span class="tech-chip px-2.5 py-1 rounded">WorkManager</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Lifecycle & Navigation</span>
+          </div>
+        </div>
+
+        <div class="executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div class="w-9 h-9 rounded-lg bg-indigo-500/10 text-indigo-500 flex items-center justify-center font-bold">
+              <i class="fa-solid fa-layer-group text-lg"></i>
+            </div>
+            <h3 class="font-bold text-title text-base">Architecture & Clean Code</h3>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-1 text-xs font-mono">
+            <span class="tech-chip px-2.5 py-1 rounded">Clean Architecture</span>
+            <span class="tech-chip px-2.5 py-1 rounded">MVVM & MVI</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Hilt / Dagger DI</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Modularization</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Offline-First Design</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Software Detail Design</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Clean Code Standards</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Design Patterns</span>
+          </div>
+        </div>
+
+        <div class="executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div class="w-9 h-9 rounded-lg bg-sky-500/10 text-sky-500 flex items-center justify-center font-bold">
+              <i class="fa-brands fa-bluetooth-b text-lg"></i>
+            </div>
+            <h3 class="font-bold text-title text-base">Device & Connectivity</h3>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-1 text-xs font-mono">
+            <span class="tech-chip px-2.5 py-1 rounded">Bluetooth Low Energy (BLE)</span>
+            <span class="tech-chip px-2.5 py-1 rounded">IoT Device Pairing</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Vehicle Telematics</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Speedometer Screen Mirroring</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Media & Call Controls</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Google Maps SDK</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Location Services</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Sensors & Hardware Tests</span>
+          </div>
+        </div>
+
+        <div class="executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div class="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+              <i class="fa-solid fa-database text-lg"></i>
+            </div>
+            <h3 class="font-bold text-title text-base">APIs, Data & Frameworks</h3>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-1 text-xs font-mono">
+            <span class="tech-chip px-2.5 py-1 rounded">Retrofit & OkHttp</span>
+            <span class="tech-chip px-2.5 py-1 rounded">REST & GraphQL APIs</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Room Database</span>
+            <span class="tech-chip px-2.5 py-1 rounded">SQLite & DataStore</span>
+            <span class="tech-chip px-2.5 py-1 rounded">WebSockets</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Firebase (FCM, Auth)</span>
+            <span class="tech-chip px-2.5 py-1 rounded">React Native</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Flutter</span>
+          </div>
+        </div>
+
+        <div class="executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div class="w-9 h-9 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center font-bold">
+              <i class="fa-solid fa-vial-circle-check text-lg"></i>
+            </div>
+            <h3 class="font-bold text-title text-base">Build, Testing & DevOps</h3>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-1 text-xs font-mono">
+            <span class="tech-chip px-2.5 py-1 rounded">Gradle Kotlin DSL</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Build Variants & Flavors</span>
+            <span class="tech-chip px-2.5 py-1 rounded">GitHub Actions CI/CD</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Jenkins</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Play Console Releases</span>
+            <span class="tech-chip px-2.5 py-1 rounded">JUnit & Mockito</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Espresso UI Testing</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Git Branching</span>
+          </div>
+        </div>
+
+        <div class="executive-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div class="w-9 h-9 rounded-lg bg-purple-500/10 text-purple-500 flex items-center justify-center font-bold">
+              <i class="fa-solid fa-users-gear text-lg"></i>
+            </div>
+            <h3 class="font-bold text-title text-base">Leadership & Gen AI</h3>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-1 text-xs font-mono">
+            <span class="tech-chip px-2.5 py-1 rounded">Technical Leadership</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Engineer Mentoring</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Code Reviews & Quality</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Requirement Analysis</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Effort Estimation</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Generative AI</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Prompt Engineering</span>
+            <span class="tech-chip px-2.5 py-1 rounded">Agile & Scrum Delivery</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== EDUCATION & CERTIFICATIONS ==================== -->
+  <section class="py-20 relative border-t border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <div class="executive-card rounded-2xl p-7 space-y-4">
+          <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-lg font-bold">
+              <i class="fa-solid fa-certificate"></i>
+            </div>
+            <h3 class="text-xl font-bold text-title">Certifications & Programs</h3>
+          </div>
+
+          <div class="space-y-3">
+            <div class="p-4 rounded-xl sub-box">
+              <div class="flex items-center justify-between">
+                <h4 class="text-sm font-bold text-title">AI Engaged — Generative AI Program</h4>
+                <span class="text-xs font-mono text-brand-500 font-bold">2026</span>
+              </div>
+              <div class="text-xs text-sub mt-0.5">Dentsu • Gen AI & Prompt Engineering</div>
+            </div>
+
+            <div class="p-4 rounded-xl sub-box">
+              <div class="flex items-center justify-between">
+                <h4 class="text-sm font-bold text-title">CDAC PG-DMC — Mobile Computing</h4>
+                <span class="text-xs font-mono text-sub font-bold">2016</span>
+              </div>
+              <div class="text-xs text-sub mt-0.5">Sunbeam Institute of Information Technology, Pune</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="executive-card rounded-2xl p-7 space-y-4">
+          <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-lg font-bold">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <h3 class="text-xl font-bold text-title">Education & Languages</h3>
+          </div>
+
+          <div class="space-y-3">
+            <div class="p-4 rounded-xl sub-box">
+              <div class="flex items-center justify-between">
+                <h4 class="text-sm font-bold text-title">Bachelor of Engineering (B.E.)</h4>
+                <span class="text-xs font-mono text-sub font-bold">2015</span>
+              </div>
+              <div class="text-xs text-sub mt-0.5">Computer Engineering • Pune University (AVCOE)</div>
+            </div>
+
+            <div class="p-4 rounded-xl sub-box">
+              <div class="text-xs font-mono uppercase tracking-wider text-sub mb-2">Languages & Fluency</div>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">
+                  <div class="text-xs font-bold text-title">English</div>
+                  <div class="text-[11px] font-mono text-brand-500">C1 Prof.</div>
+                </div>
+                <div class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">
+                  <div class="text-xs font-bold text-title">Hindi</div>
+                  <div class="text-[11px] font-mono text-indigo-500">C1 Prof.</div>
+                </div>
+                <div class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">
+                  <div class="text-xs font-bold text-title">Marathi</div>
+                  <div class="text-[11px] font-mono text-emerald-500">C2 Native</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== CURRICULUM VITAE & DOCUMENT CENTER ==================== -->
+  <section id="resume-section" class="py-24 relative border-t border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-brand-500 font-bold">Official Document</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-title mt-1">
+            Curriculum Vitae
+          </h2>
+          <p class="text-sub text-sm mt-1">
+            Toggle between interactive formatted view and embedded official PDF.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <div class="inline-flex rounded-xl p-1 sub-box">
+            <button id="view-html-btn" onclick="switchResumeTab('html')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white transition-all shadow-sm">
+              <i class="fa-solid fa-code text-[11px]"></i> Interactive View
+            </button>
+            <button id="view-pdf-btn" onclick="switchResumeTab('pdf')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-sub hover:text-title transition-all">
+              <i class="fa-solid fa-file-pdf text-[11px]"></i> PDF Document
+            </button>
+          </div>
+
+          <button onclick="window.print()" class="px-3.5 py-2 rounded-xl executive-card text-title text-xs font-semibold transition-all">
+            <i class="fa-solid fa-print"></i> Print CV
+          </button>
+
+          <a href="./Sagar_Chorage_Resume.pdf" download="Sagar_Chorage_Resume.pdf" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold shadow-md shadow-brand-600/30 transition-all flex items-center gap-1.5">
+            <i class="fa-solid fa-download"></i> Download PDF
+          </a>
+        </div>
+      </div>
+
+      <!-- CV Container 1: Formatted Interactive HTML View -->
+      <div id="html-resume-container" class="executive-card rounded-2xl p-6 sm:p-10 space-y-8">
+        
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-6">
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-title">SAGAR CHORAGE</h1>
+          <p class="text-sm font-semibold text-brand-500 mt-1">
+            Technical Lead | Senior Android Engineer | Kotlin | Java | Jetpack Compose | Connected Mobility
+          </p>
+          <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-sub font-mono mt-2">
+            <span><i class="fa-solid fa-location-dot text-brand-500"></i> Pune, India</span>
+            <span><i class="fa-solid fa-phone text-emerald-500"></i> +91 9561626196</span>
+            <span><i class="fa-solid fa-envelope text-indigo-500"></i> sagarchorage143@gmail.com</span>
+            <span><i class="fa-brands fa-linkedin text-blue-500"></i> linkedin.com/in/sagar-chorage-5b689688</span>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-xs font-mono uppercase tracking-wider text-brand-500 font-bold border-b border-slate-200 dark:border-slate-800 pb-1">
+            Professional Summary
+          </h3>
+          <p class="text-xs sm:text-sm text-desc leading-relaxed">
+            Technical Lead and Senior Android Engineer with 10+ years building and leading enterprise-grade Android applications in Kotlin and Java (XML layouts and Jetpack Compose), with deep expertise in Coroutines and Flow, and MVVM with Clean Architecture, plus cross-platform delivery in React Native. Owns features end to end — requirement analysis and effort estimation, software detail design, architecture, API integration, Google Maps and real-time tracking, Bluetooth and connected-device integration, performance optimization, testing (JUnit, Espresso, Mockito), and CI/CD — across automotive, mobility, EV, education, and enterprise domains. Led Android engineers in large teams applying Clean Code, code reviews, and refactoring of shared codebases on a consumer app with 5M+ installs, mentors teams on maintainable architecture and code quality, communicates proactively with stakeholders, and follows documented delivery processes.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-xs font-mono uppercase tracking-wider text-brand-500 font-bold border-b border-slate-200 dark:border-slate-800 pb-1">
+            Core Skills
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div><strong class="text-title">Android & UI:</strong> Android SDK, Jetpack Compose, ViewModel, StateFlow / Flow, Coroutines, LiveData, WorkManager, Navigation, Lifecycle, Room, Material Design, Google Maps SDK, Location Tracking.</div>
+            <div><strong class="text-title">Architecture:</strong> MVVM, MVI, Clean Architecture, Clean Code, Modularization, Hilt/Dagger DI, Offline-First, Design Patterns.</div>
+            <div><strong class="text-title">Connectivity:</strong> Bluetooth Low Energy (BLE), IoT Device Pairing, Vehicle Telematics, Screen Mirroring, Media & Call Controls.</div>
+            <div><strong class="text-title">APIs & Cloud:</strong> Retrofit, OkHttp, REST, GraphQL, WebSockets, Room, SQLite, DataStore, Firebase FCM, Auth.</div>
+            <div><strong class="text-title">Testing & DevOps:</strong> Gradle Product Flavors, CI/CD, GitHub Actions, Jenkins, Play Console Releases, JUnit, Mockito, Espresso.</div>
+            <div><strong class="text-title">AI & Leadership:</strong> Generative AI (Dentsu 2026), Prompt Engineering, Team Mentoring, Code Review, Effort Estimation, Agile/Scrum.</div>
+          </div>
+        </div>
+
+        <div class="space-y-4 border-t border-slate-200 dark:border-slate-800 pt-4">
+          <h3 class="text-xs font-mono uppercase tracking-wider text-brand-500 font-bold border-b border-slate-200 dark:border-slate-800 pb-1">
+            Key Experience Highlights
+          </h3>
+          <div class="space-y-3 text-xs text-desc">
+            <div>
+              <div class="font-bold text-title">Dentsu — Technical Lead & Senior Software Engineer (Mar 2021 – Present)</div>
+              <div>Led TVS Connect (5M+ downloads, 4.2★, 120k reviews), KAUSTCentral super app (10k+ downloads, 4.5★), Ampere EV scooter, and CEAT Specialty Connect.</div>
+            </div>
+            <div>
+              <div class="font-bold text-title">IMEI Ltd — Android Application Developer (Jan 2020 – Feb 2021)</div>
+              <div>Sole engineer building MobiTEST hardware diagnostic suite and secure data erasure.</div>
+            </div>
+            <div>
+              <div class="font-bold text-title">ProMobi Technologies — Software Engineer (Aug 2016 – Dec 2019)</div>
+              <div>Engineered enterprise MDM platform modules (500k+ downloads, 3.7★) and offline-first field survey application.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CV Container 2: Embedded PDF Viewer -->
+      <div id="pdf-resume-container" class="hidden executive-card rounded-2xl overflow-hidden">
+        <div class="p-4 sub-box border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div class="flex items-center gap-2 text-xs font-mono text-desc">
+            <i class="fa-solid fa-file-pdf text-red-500"></i>
+            <span>Sagar_Chorage_Resume.pdf (Official Document)</span>
+          </div>
+          <a href="./Sagar_Chorage_Resume.pdf" download="Sagar_Chorage_Resume.pdf" class="text-xs font-mono text-brand-500 hover:underline flex items-center gap-1 font-bold">
+            <i class="fa-solid fa-download"></i> Download File
+          </a>
+        </div>
+        <iframe src="./Sagar_Chorage_Resume.pdf" class="w-full h-[850px] border-0" title="Sagar Chorage Resume PDF"></iframe>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT & INQUIRY HUB ==================== -->
+  <section id="contact" class="py-24 relative border-t border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-mono uppercase tracking-wider text-brand-500 font-bold">Get In Touch</span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-title mt-2">
+          Let’s Build Exceptional Platforms
+        </h2>
+        <p class="text-sub text-sm sm:text-base mt-3">
+          Actively exploring opportunities for Technical Lead, Android Architect, and Staff Engineer roles.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left: Quick Direct Channels -->
+        <div class="lg:col-span-5 space-y-4">
+          
+          <div class="executive-card rounded-2xl p-5 space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-lg font-bold">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div>
+                <div class="text-xs text-sub font-mono">Email Address</div>
+                <div class="text-sm font-bold text-title">sagarchorage143@gmail.com</div>
+              </div>
+            </div>
+            <button onclick="copyToClipboard('sagarchorage143@gmail.com', 'Email copied to clipboard!')" class="w-full py-2 rounded-xl sub-box hover:border-brand-500 text-title text-xs font-semibold transition-all flex items-center justify-center gap-2">
+              <i class="fa-regular fa-copy"></i> Copy Email Address
+            </button>
+          </div>
+
+          <div class="executive-card rounded-2xl p-5 space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-lg font-bold">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div>
+                <div class="text-xs text-sub font-mono">Mobile / WhatsApp</div>
+                <div class="text-sm font-bold text-title">+91 9561626196</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="copyToClipboard('+919561626196', 'Phone copied to clipboard!')" class="py-2 rounded-xl sub-box hover:border-brand-500 text-title text-xs font-semibold transition-all flex items-center justify-center gap-1.5">
+                <i class="fa-regular fa-copy"></i> Copy
+              </button>
+              <a href="https://wa.me/919561626196" target="_blank" rel="noopener noreferrer" class="py-2 rounded-xl bg-emerald-600/15 hover:bg-emerald-600/25 text-emerald-600 dark:text-emerald-400 text-xs font-semibold transition-all flex items-center justify-center gap-1.5">
+                <i class="fa-brands fa-whatsapp"></i> WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="executive-card rounded-2xl p-5 space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center text-lg font-bold">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </div>
+              <div>
+                <div class="text-xs text-sub font-mono">LinkedIn Profile</div>
+                <div class="text-sm font-bold text-title">sagar-chorage-5b689688</div>
+              </div>
+            </div>
+            <a href="https://linkedin.com/in/sagar-chorage-5b689688" target="_blank" rel="noopener noreferrer" class="w-full py-2 rounded-xl sub-box hover:border-brand-500 text-blue-600 dark:text-blue-400 text-xs font-semibold transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Open LinkedIn
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Right: Recruiter Inquiry Composer Form -->
+        <div class="lg:col-span-7">
+          <div class="executive-card rounded-2xl p-6 sm:p-8 space-y-4">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-wide text-brand-500 font-bold">Direct Recruiter Form</span>
+              <h3 class="text-xl font-bold text-title mt-1">Send an Immediate Inquiry</h3>
+              <p class="text-xs text-sub mt-1">
+                Launches your native email client with pre-filled opportunity details or lets you copy formatted text.
+              </p>
+            </div>
+
+            <form onsubmit="event.preventDefault(); sendEmailInquiry();" class="space-y-3 text-xs">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-mono text-sub mb-1">Your Name / Organization</label>
+                  <input type="text" id="sender-name" required placeholder="e.g. Priya Sharma (Tech Lead Recruiter)" class="w-full px-3.5 py-2.5 rounded-xl sub-box text-title focus:outline-none focus:border-brand-500">
+                </div>
+                <div>
+                  <label class="block font-mono text-sub mb-1">Opportunity Type</label>
+                  <select id="role-type" class="w-full px-3.5 py-2.5 rounded-xl sub-box text-title focus:outline-none focus:border-brand-500">
+                    <option value="Technical Lead — Android">Technical Lead — Android</option>
+                    <option value="Senior Android Engineer">Senior Android Engineer</option>
+                    <option value="Mobile Solution Architect">Mobile Solution Architect</option>
+                    <option value="Principal / Staff Engineer">Principal / Staff Engineer</option>
+                    <option value="Contract / Consulting Opportunity">Contract / Consulting Opportunity</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-mono text-sub mb-1">Subject</label>
+                <input type="text" id="email-subject" required value="Exploring Technical Leadership Opportunity for Sagar Chorage" class="w-full px-3.5 py-2.5 rounded-xl sub-box text-title focus:outline-none focus:border-brand-500">
+              </div>
+
+              <div>
+                <label class="block font-mono text-sub mb-1">Message Details</label>
+                <textarea id="email-message" rows="4" required placeholder="Hi Sagar, we came across your work on TVS Connect and connected mobility platforms and would love to discuss an engineering leadership opportunity with our team..." class="w-full px-3.5 py-2.5 rounded-xl sub-box text-title focus:outline-none focus:border-brand-500"></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-brand-600/25 transition-all flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-paper-plane"></i> Send via Email Client
+                </button>
+                <button type="button" onclick="copyMessageText()" class="py-3 px-4 rounded-xl sub-box hover:border-brand-500 text-title text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2">
+                  <i class="fa-regular fa-copy"></i> Copy Message Text
+                </button>
+              </div>
+            </form>
+
+            <div id="copy-toast" class="hidden text-center py-2 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-mono font-bold">
+              <i class="fa-solid fa-check"></i> <span id="toast-message">Copied to clipboard!</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-12 border-t border-slate-200 dark:border-slate-800/80 no-print text-xs text-sub">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center font-bold text-xs">
+          SC
+        </div>
+        <div>
+          <div class="text-title font-semibold text-sm">Sagar Chorage</div>
+          <div>Technical Lead & Senior Android Architect • 10+ Years Experience</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-4">
+        <a href="#about" class="hover:text-brand-500 transition-colors">About</a>
+        <a href="#highlights" class="hover:text-brand-500 transition-colors">Case Studies</a>
+        <a href="#experience" class="hover:text-brand-500 transition-colors">Experience</a>
+        <a href="#projects" class="hover:text-brand-500 transition-colors">Shipped Apps (20+)</a>
+        <a href="#skills" class="hover:text-brand-500 transition-colors">Skills</a>
+        <a href="#resume-section" class="hover:text-brand-500 transition-colors">Resume</a>
+        <a href="#contact" class="hover:text-brand-500 transition-colors">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-4 text-base">
+        <a href="https://linkedin.com/in/sagar-chorage-5b689688" target="_blank" rel="noopener noreferrer" class="hover:text-brand-500 transition-colors" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <a href="mailto:sagarchorage143@gmail.com" class="hover:text-brand-500 transition-colors" aria-label="Email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+        <a href="./Sagar_Chorage_Resume.pdf" download="Sagar_Chorage_Resume.pdf" class="hover:text-brand-500 transition-colors" aria-label="Resume PDF">
+          <i class="fa-solid fa-file-pdf"></i>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-2">
+      <div>© 2026 Sagar Chorage. All rights reserved. Hosted on GitHub Pages.</div>
+      <a href="#hero" class="text-brand-500 hover:underline flex items-center gap-1 font-semibold">
+        Back to top <i class="fa-solid fa-arrow-up text-[10px]"></i>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT CONTROLLERS ==================== -->
+  <script>
+    // --- 1. Bulletproof Day & Night Theme Controller ---
+    function updateThemeUI() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const sunIcon = document.getElementById('sun-icon');
+      const moonIcon = document.getElementById('moon-icon');
+      if (sunIcon && moonIcon) {
+        if (isDark) {
+          sunIcon.classList.remove('hidden');
+          moonIcon.classList.add('hidden');
+        } else {
+          sunIcon.classList.add('hidden');
+          moonIcon.classList.remove('hidden');
+        }
+      }
+    }
+
+    function toggleTheme() {
+      const isCurrentlyDark = document.documentElement.classList.contains('dark');
+      if (isCurrentlyDark) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+      }
+      updateThemeUI();
+    }
+
+    // Initialize Theme UI immediately
+    document.addEventListener('DOMContentLoaded', updateThemeUI);
+
+    // --- 2. Mobile Menu Drawer ---
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    // --- 3. Shipped Apps Catalog Filter (20+ Apps) ---
+    function filterCatalog(category) {
+      const items = document.querySelectorAll('.catalog-item');
+      const buttons = document.querySelectorAll('.catalog-btn');
+
+      buttons.forEach(btn => {
+        btn.className = 'catalog-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold sub-box text-desc hover:text-brand-500 transition-all';
+      });
+      event.target.className = 'catalog-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold bg-brand-600 text-white transition-all shadow-sm';
+
+      items.forEach(item => {
+        if (category === 'all' || item.classList.contains(category)) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    }
+
+    // --- 4. Resume View Mode Switcher ---
+    function switchResumeTab(mode) {
+      const htmlView = document.getElementById('html-resume-container');
+      const pdfView = document.getElementById('pdf-resume-container');
+      const htmlBtn = document.getElementById('view-html-btn');
+      const pdfBtn = document.getElementById('view-pdf-btn');
+
+      if (mode === 'pdf') {
+        htmlView.classList.add('hidden');
+        pdfView.classList.remove('hidden');
+        pdfBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white transition-all shadow-sm';
+        htmlBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-sub hover:text-title transition-all';
+      } else {
+        pdfView.classList.add('hidden');
+        htmlView.classList.remove('hidden');
+        htmlBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white transition-all shadow-sm';
+        pdfBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-sub hover:text-title transition-all';
+      }
+    }
+
+    // --- 5. Clipboard Helper & Toast ---
+    function copyToClipboard(text, message) {
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('copy-toast');
+        const toastMsg = document.getElementById('toast-message');
+        toastMsg.textContent = message || 'Copied to clipboard!';
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 3500);
+      });
+    }
+
+    // --- 6. Recruiter Mailto & Copy Dispatcher ---
+    function sendEmailInquiry() {
+      const name = document.getElementById('sender-name').value;
+      const role = document.getElementById('role-type').value;
+      const subject = document.getElementById('email-subject').value;
+      const message = document.getElementById('email-message').value;
+
+      const body = `Hi Sagar,\n\n${message}\n\nSender: ${name}\nOpportunity: ${role}\n`;
+      window.location.href = `mailto:sagarchorage143@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function copyMessageText() {
+      const name = document.getElementById('sender-name').value || '[Your Name]';
+      const role = document.getElementById('role-type').value;
+      const subject = document.getElementById('email-subject').value;
+      const message = document.getElementById('email-message').value;
+
+      const body = `Subject: ${subject}\n\nHi Sagar,\n\n${message}\n\nSender: ${name}\nOpportunity: ${role}`;
+      copyToClipboard(body, 'Inquiry text copied! Ready to paste into LinkedIn or email.');
+    }
+  </script>
+</body>
+</html>
