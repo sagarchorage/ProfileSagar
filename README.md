@@ -32,7 +32,7 @@ A top-tier, production-ready executive portfolio showcasing 10+ years of enterpr
    - ProMobi MDM & IMEI MobiTEST (500K+ devices managed, hardware diagnostic suite)
    - AI-Assisted Delivery & Mentorship (Dentsu 2026 Gen AI program, test-case automation, code review excellence)
 5. **Comprehensive Experience Timeline**:
-   - Dentsu (Mar 2021 – Present), IMEI Ltd (Jan 2020 – Feb 2021), ProMobi Technologies (Aug 2016 – Dec 2019).
+   - Dentsu (Mar 2021 – Oct 2026), IMEI Ltd (Jan 2020 – Feb 2021), ProMobi Technologies (Aug 2016 – Dec 2019).
 6. **Curriculum Vitae Center**:
    - Dual-view switcher (Interactive formatted HTML CV vs. embedded official PDF iframe).
    - Dedicated print stylesheet (`window.print()`) and direct PDF download.
